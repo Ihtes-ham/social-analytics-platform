@@ -1,0 +1,545 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Post - Social Analytics{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="page-title">Create New Post</h1>
+        <p class="page-subtitle">Create and schedule your social media content</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <!-- Main Form Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header py-4 text-white" style="background: linear-gradient(45deg, var(--primary), var(--secondary));">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-plus-circle fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-0">Create New Social Media Post</h3>
+                            <p class="mb-0 opacity-75">Create engaging content for your social media accounts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- Messages -->
+                    {% if messages %}
+                    <div class="messages mb-4">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            <div class="d-flex align-items-center">
+                                {% if message.tags == 'error' %}
+                                    <i class="fas fa-exclamation-circle me-2"></i>
+                                {% else %}
+                                    <i class="fas fa-check-circle me-2"></i>
+                                {% endif %}
+                                <div>{{ message }}</div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" id="createPostForm">
+                        {% csrf_token %}
+
+                        <!-- Account Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-5 mb-3">
+                                <i class="fas fa-user-circle me-2 text-primary"></i>Social Account
+                            </label>
+                            <select name="account" class="form-select form-select-lg" required id="accountSelect">
+                                <option value="">Select a social account</option>
+                                {% for account in accounts %}
+                                    <option value="{{ account.id }}" data-platform="{{ account.platform }}">
+                                        {{ account.account_name }} ({{ account.platform|title }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">
+                                <i class="fas fa-info-circle me-1 text-info"></i>
+                                Select the social media account where you want to post
+                            </div>
+                        </div>
+
+                        <!-- Platform Indicator -->
+                        <div class="alert alert-info d-flex align-items-center mb-4" id="platformIndicator" style="display: none !important;">
+                            <i class="fas fa-network-wired me-2 fa-lg"></i>
+                            <div>
+                                <strong>Platform:</strong> <span id="platformName">Not selected</span>
+                            </div>
+                        </div>
+
+                        <!-- Post Title -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-5 mb-3">
+                                <i class="fas fa-heading me-2 text-primary"></i>Post Title
+                                <span class="text-muted fw-normal">(Optional)</span>
+                            </label>
+                            <input type="text" name="title" class="form-control form-control-lg"
+                                   placeholder="Enter an engaging post title..."
+                                   maxlength="100"
+                                   id="titleInput">
+                            <div class="form-text">
+                                <span id="titleCount">0</span>/100 characters
+                            </div>
+                        </div>
+
+                        <!-- Post Content -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-5 mb-3">
+                                <i class="fas fa-align-left me-2 text-primary"></i>Post Content
+                            </label>
+                            <textarea name="content" class="form-control" rows="6"
+                                      placeholder="Write your post content here..."
+                                      required
+                                      id="contentInput"></textarea>
+                            <div class="form-text">
+                                <span id="contentCount">0</span>/500 characters
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <!-- Engagement Metrics -->
+                                <div class="card border-0 bg-light h-100">
+                                    <div class="card-header bg-transparent border-bottom-0">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-chart-bar me-2 text-primary"></i>Engagement Metrics
+                                            <span class="text-muted fw-normal">(Optional)</span>
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Likes -->
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold">
+                                                <i class="fas fa-heart me-2 text-danger"></i>Likes
+                                            </label>
+                                            <div class="input-group">
+                                                <input type="number" name="likes" class="form-control" min="0" value="0"
+                                                       id="likesInput">
+                                                <span class="input-group-text bg-white">
+                                                    <i class="fas fa-heart text-danger"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Comments -->
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold">
+                                                <i class="fas fa-comment me-2 text-info"></i>Comments
+                                            </label>
+                                            <div class="input-group">
+                                                <input type="number" name="comments" class="form-control" min="0" value="0"
+                                                       id="commentsInput">
+                                                <span class="input-group-text bg-white">
+                                                    <i class="fas fa-comment text-info"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Shares -->
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold">
+                                                <i class="fas fa-share me-2 text-success"></i>Shares
+                                            </label>
+                                            <div class="input-group">
+                                                <input type="number" name="shares" class="form-control" min="0" value="0"
+                                                       id="sharesInput">
+                                                <span class="input-group-text bg-white">
+                                                    <i class="fas fa-share text-success"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Engagement Summary -->
+                                        <div class="mt-4 p-3 bg-white rounded border">
+                                            <h6 class="fw-bold mb-2">Engagement Summary</h6>
+                                            <div class="d-flex justify-content-between text-sm">
+                                                <span>Total:</span>
+                                                <strong id="totalEngagement">0</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <!-- Scheduling Options -->
+                                <div class="card border-0 bg-light h-100">
+                                    <div class="card-header bg-transparent border-bottom-0">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-clock me-2 text-warning"></i>Schedule Post
+                                            <span class="text-muted fw-normal">(Optional)</span>
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold">
+                                                <i class="fas fa-calendar me-2 text-warning"></i>Schedule Date & Time
+                                            </label>
+                                            <input type="datetime-local" name="scheduled_time"
+                                                   class="form-control"
+                                                   id="scheduleInput">
+                                            <div class="form-text">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                Leave empty to create post immediately
+                                            </div>
+                                        </div>
+
+                                        <!-- Quick Schedule Options -->
+                                        <div class="mt-4">
+                                            <label class="form-label fw-semibold mb-2">Quick Schedule:</label>
+                                            <div class="d-grid gap-2">
+                                                <button type="button" class="btn btn-outline-primary btn-sm quick-schedule" data-hours="1">
+                                                    <i class="fas fa-bolt me-1"></i>1 Hour from now
+                                                </button>
+                                                <button type="button" class="btn btn-outline-primary btn-sm quick-schedule" data-hours="24">
+                                                    <i class="fas fa-sun me-1"></i>Tomorrow same time
+                                                </button>
+                                                <button type="button" class="btn btn-outline-primary btn-sm quick-schedule" data-hours="168">
+                                                    <i class="fas fa-calendar-week me-1"></i>Next week
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Schedule Status -->
+                                        <div class="mt-4 p-3 bg-white rounded border" id="scheduleStatus">
+                                            <h6 class="fw-bold mb-2">Post Status</h6>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-check-circle text-success me-2"></i>
+                                                <span>Will be posted immediately</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Preview -->
+                        <div class="card mt-4 border-0 bg-light">
+                            <div class="card-header bg-transparent border-bottom-0">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-eye me-2 text-info"></i>Live Preview
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="post-preview-container">
+                                    <div class="post-preview card border-0 bg-white shadow-sm">
+                                        <div class="card-body">
+                                            <!-- Platform Header -->
+                                            <div class="d-flex align-items-center mb-3">
+                                                <div class="platform-avatar bg-primary rounded-circle d-flex align-items-center justify-content-center me-3"
+                                                     style="width: 40px; height: 40px;">
+                                                    <i class="fas fa-user text-white" id="previewPlatformIcon"></i>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-0 fw-bold" id="previewAccountName">Account Name</h6>
+                                                    <small class="text-muted" id="previewPlatform">Platform</small>
+                                                </div>
+                                                <div class="text-muted">
+                                                    <small id="previewTime">Just now</small>
+                                                </div>
+                                            </div>
+
+                                            <!-- Post Content -->
+                                            <h6 class="fw-bold mb-2" id="previewTitle">Post Title</h6>
+                                            <p class="mb-3" id="previewContent">Post content will appear here...</p>
+
+                                            <!-- Engagement Metrics -->
+                                            <div class="engagement-metrics d-flex justify-content-around text-center border-top pt-3">
+                                                <div class="metric-item">
+                                                    <div class="metric-value text-danger fw-bold" id="previewLikes">0</div>
+                                                    <div class="metric-label text-muted small">Likes</div>
+                                                </div>
+                                                <div class="metric-item">
+                                                    <div class="metric-value text-info fw-bold" id="previewComments">0</div>
+                                                    <div class="metric-label text-muted small">Comments</div>
+                                                </div>
+                                                <div class="metric-item">
+                                                    <div class="metric-value text-success fw-bold" id="previewShares">0</div>
+                                                    <div class="metric-label text-muted small">Shares</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center border-top pt-4 mt-4">
+                            <div class="mb-3 mb-md-0">
+                                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                </a>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-primary btn-lg" id="previewBtn">
+                                    <i class="fas fa-eye me-2"></i>Preview
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg px-4" id="submitBtn">
+                                    <i class="fas fa-plus-circle me-2"></i>Create Post
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get DOM elements
+        const accountSelect = document.getElementById('accountSelect');
+        const platformIndicator = document.getElementById('platformIndicator');
+        const platformName = document.getElementById('platformName');
+        const titleInput = document.getElementById('titleInput');
+        const contentInput = document.getElementById('contentInput');
+        const likesInput = document.getElementById('likesInput');
+        const commentsInput = document.getElementById('commentsInput');
+        const sharesInput = document.getElementById('sharesInput');
+        const scheduleInput = document.getElementById('scheduleInput');
+        const titleCount = document.getElementById('titleCount');
+        const contentCount = document.getElementById('contentCount');
+        const totalEngagement = document.getElementById('totalEngagement');
+        const scheduleStatus = document.getElementById('scheduleStatus');
+        const form = document.getElementById('createPostForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Platform icons mapping
+        const platformIcons = {
+            'facebook': 'fab fa-facebook',
+            'twitter': 'fab fa-twitter',
+            'instagram': 'fab fa-instagram',
+            'linkedin': 'fab fa-linkedin',
+            'youtube': 'fab fa-youtube',
+            'tiktok': 'fab fa-tiktok',
+            'default': 'fas fa-globe'
+        };
+
+        // Platform colors
+        const platformColors = {
+            'facebook': '#1877f2',
+            'twitter': '#1da1f2',
+            'instagram': '#e4405f',
+            'linkedin': '#0a66c2',
+            'youtube': '#ff0000',
+            'tiktok': '#000000',
+            'default': '#6c757d'
+        };
+
+        // Initialize character counters
+        updateCharacterCount(titleInput, titleCount, 100);
+        updateCharacterCount(contentInput, contentCount, 500);
+
+        // Update platform indicator when account changes
+        accountSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const platform = selectedOption.dataset.platform;
+
+            if (platform) {
+                platformName.textContent = platform.charAt(0).toUpperCase() + platform.slice(1);
+                platformIndicator.style.display = 'flex !important';
+
+                // Update platform icon in preview
+                const platformIcon = document.getElementById('previewPlatformIcon');
+                platformIcon.className = platformIcons[platform] || platformIcons.default;
+
+                // Update platform name in preview
+                document.getElementById('previewPlatform').textContent = platform.charAt(0).toUpperCase() + platform.slice(1);
+
+                // Update account name in preview
+                document.getElementById('previewAccountName').textContent = selectedOption.textContent.split(' (')[0];
+
+                // Update platform color
+                const platformAvatar = document.querySelector('.platform-avatar');
+                platformAvatar.style.backgroundColor = platformColors[platform] || platformColors.default;
+            } else {
+                platformIndicator.style.display = 'none !important';
+            }
+        });
+
+        // Character count updates
+        titleInput.addEventListener('input', function() {
+            updateCharacterCount(this, titleCount, 100);
+            updatePreview();
+        });
+
+        contentInput.addEventListener('input', function() {
+            updateCharacterCount(this, contentCount, 500);
+            updatePreview();
+        });
+
+        // Engagement metrics updates
+        [likesInput, commentsInput, sharesInput].forEach(input => {
+            input.addEventListener('input', function() {
+                updateEngagementMetrics();
+                updatePreview();
+            });
+        });
+
+        // Schedule input updates
+        scheduleInput.addEventListener('change', function() {
+            updateScheduleStatus();
+        });
+
+        // Quick schedule buttons
+        document.querySelectorAll('.quick-schedule').forEach(button => {
+            button.addEventListener('click', function() {
+                const hours = parseInt(this.dataset.hours);
+                const now = new Date();
+                const scheduledTime = new Date(now.getTime() + hours * 60 * 60 * 1000);
+
+                // Format for datetime-local input
+                const formattedTime = scheduledTime.toISOString().slice(0, 16);
+                scheduleInput.value = formattedTime;
+
+                updateScheduleStatus();
+            });
+        });
+
+        // Form submission
+        form.addEventListener('submit', function() {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading me-2"></span> Creating Post...';
+        });
+
+        // Initialize preview and metrics
+        updatePreview();
+        updateEngagementMetrics();
+        updateScheduleStatus();
+
+        // Helper functions
+        function updateCharacterCount(inputElement, countElement, maxLength) {
+            const length = inputElement.value.length;
+            countElement.textContent = length;
+
+            if (length > maxLength * 0.9) {
+                countElement.style.color = '#dc3545';
+            } else if (length > maxLength * 0.75) {
+                countElement.style.color = '#ffc107';
+            } else {
+                countElement.style.color = '#6c757d';
+            }
+        }
+
+        function updateEngagementMetrics() {
+            const likes = parseInt(likesInput.value) || 0;
+            const comments = parseInt(commentsInput.value) || 0;
+            const shares = parseInt(sharesInput.value) || 0;
+            const total = likes + comments + shares;
+
+            totalEngagement.textContent = total.toLocaleString();
+        }
+
+        function updateScheduleStatus() {
+            const scheduleTime = scheduleInput.value;
+            const statusElement = scheduleStatus.querySelector('span');
+            const iconElement = scheduleStatus.querySelector('i');
+
+            if (scheduleTime) {
+                const scheduledDate = new Date(scheduleTime);
+                const now = new Date();
+
+                if (scheduledDate > now) {
+                    statusElement.textContent = `Scheduled for ${scheduledDate.toLocaleString()}`;
+                    iconElement.className = 'fas fa-clock text-warning me-2';
+                } else {
+                    statusElement.textContent = 'Schedule time must be in the future';
+                    iconElement.className = 'fas fa-exclamation-triangle text-danger me-2';
+                }
+            } else {
+                statusElement.textContent = 'Will be posted immediately';
+                iconElement.className = 'fas fa-check-circle text-success me-2';
+            }
+        }
+
+        function updatePreview() {
+            document.getElementById('previewTitle').textContent = titleInput.value || 'Post Title';
+            document.getElementById('previewContent').textContent = contentInput.value || 'Post content will appear here...';
+            document.getElementById('previewLikes').textContent = (parseInt(likesInput.value) || 0).toLocaleString();
+            document.getElementById('previewComments').textContent = (parseInt(commentsInput.value) || 0).toLocaleString();
+            document.getElementById('previewShares').textContent = (parseInt(sharesInput.value) || 0).toLocaleString();
+
+            // Update time based on schedule
+            const scheduleTime = scheduleInput.value;
+            if (scheduleTime) {
+                const scheduledDate = new Date(scheduleTime);
+                document.getElementById('previewTime').textContent = scheduledDate.toLocaleString();
+            } else {
+                document.getElementById('previewTime').textContent = 'Just now';
+            }
+        }
+    });
+</script>
+
+<style>
+    .post-preview-container {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .platform-avatar {
+        transition: background-color 0.3s ease;
+    }
+
+    .metric-item {
+        flex: 1;
+    }
+
+    .metric-value {
+        font-size: 1.2rem;
+    }
+
+    .loading {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255,255,255,.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .input-group-text {
+        transition: all 0.3s ease;
+    }
+
+    .input-group:focus-within .input-group-text {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .quick-schedule {
+        transition: all 0.3s ease;
+    }
+
+    .quick-schedule:hover {
+        transform: translateY(-1px);
+    }
+</style>
+{% endblock %}

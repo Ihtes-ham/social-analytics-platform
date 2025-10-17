@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Social Analytics Report - {{ generated_date|date:"M j, Y" }}</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 1.5cm;
+            @bottom-center {
+                content: "Page " counter(page) " of " counter(pages);
+                font-size: 10px;
+                color: #6c757d;
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+            color: #2c3e50;
+            font-size: 12px;
+            background: #ffffff;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #3498db;
+            position: relative;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .report-meta {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            font-size: 11px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 25px 0 35px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 18px 12px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin: 30px 0 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 30px 0;
+            font-size: 11px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 10px 10px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e8f4fd;
+        }
+
+        .engagement-cell {
+            font-weight: bold;
+            text-align: center;
+            border-radius: 4px;
+            padding: 6px 8px;
+        }
+
+        .likes-cell {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: #2980b9;
+        }
+
+        .comments-cell {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+        }
+
+        .shares-cell {
+            background-color: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+
+        .total-engagement-cell {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .performance-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-value {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 10px;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20%;
+            right: 10%;
+            opacity: 0.03;
+            font-size: 120px;
+            color: #2c3e50;
+            transform: rotate(-45deg);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .content-preview {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .post-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .badge-high {
+            background: #27ae60;
+            color: white;
+        }
+
+        .badge-medium {
+            background: #f39c12;
+            color: white;
+        }
+
+        .badge-low {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .date-cell {
+            white-space: nowrap;
+        }
+
+        .section-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">SOCIAL ANALYTICS</div>
+
+    <div class="header">
+        <h1>📊 Social Media Analytics Report</h1>
+        <div class="subtitle">Comprehensive Performance Analysis</div>
+        <div class="report-meta">
+            Generated on <strong>{{ generated_date|date:"F j, Y \a\t g:i A" }}</strong>
+            {% if account_filter or date_filter %}
+            | Filters:
+            {% if account_filter %}<strong>{{ account_filter }}</strong>{% endif %}
+            {% if date_filter %}<strong>{{ date_filter }}</strong>{% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Summary Statistics -->
+    <div class="summary-stats">
+        <div class="stat-box">
+            <div class="stat-value">{{ total_posts|default:0 }}</div>
+            <div class="stat-label">Total Posts</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">{{ total_likes|default:0 }}</div>
+            <div class="stat-label">Total Likes</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">{{ total_comments|default:0 }}</div>
+            <div class="stat-label">Total Comments</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">{{ total_shares|default:0 }}</div>
+            <div class="stat-label">Total Shares</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">{{ total_engagement|default:0 }}</div>
+            <div class="stat-label">Total Engagement</div>
+        </div>
+    </div>
+
+    <!-- Performance Overview -->
+    <h2>📈 Performance Overview</h2>
+    <div class="performance-summary">
+        <div class="summary-card">
+            <h3>Engagement Metrics</h3>
+            <div class="metric-row">
+                <span>Average Likes per Post:</span>
+                <span class="metric-value">{{ avg_likes_per_post|floatformat:1 }}</span>
+            </div>
+            <div class="metric-row">
+                <span>Average Comments per Post:</span>
+                <span class="metric-value">{{ avg_comments_per_post|floatformat:1 }}</span>
+            </div>
+            <div class="metric-row">
+                <span>Average Shares per Post:</span>
+                <span class="metric-value">{{ avg_shares_per_post|floatformat:1 }}</span>
+            </div>
+            <div class="metric-row">
+                <span>Average Engagement per Post:</span>
+                <span class="metric-value">{{ avg_engagement_per_post|floatformat:1 }}</span>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Performance Insights</h3>
+            <div class="metric-row">
+                <span>Engagement Rate:</span>
+                <span class="metric-value">
+                    {{ engagement_rate|floatformat:2 }}%
+                    {% if engagement_rate > 5 %}
+                    <span class="performance-badge badge-high">High</span>
+                    {% elif engagement_rate > 2 %}
+                    <span class="performance-badge badge-medium">Medium</span>
+                    {% else %}
+                    <span class="performance-badge badge-low">Low</span>
+                    {% endif %}
+                </span>
+            </div>
+            <div class="metric-row">
+                <span>Best Performing Metric:</span>
+                <span class="metric-value">
+                    {% if total_likes >= total_comments and total_likes >= total_shares %}
+                    Likes
+                    {% elif total_comments >= total_likes and total_comments >= total_shares %}
+                    Comments
+                    {% else %}
+                    Shares
+                    {% endif %}
+                </span>
+            </div>
+            <div class="metric-row">
+                <span>Content Volume:</span>
+                <span class="metric-value">
+                    {% if total_posts > 50 %}
+                    High Frequency
+                    {% elif total_posts > 20 %}
+                    Moderate Frequency
+                    {% else %}
+                    Low Frequency
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Posts Data Table -->
+    <h2>📋 Post Performance Details</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="15%">Title</th>
+                <th width="25%">Content Preview</th>
+                <th width="10%">Likes</th>
+                <th width="10%">Comments</th>
+                <th width="10%">Shares</th>
+                <th width="15%">Total Engagement</th>
+                <th width="15%">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for post in posts %}
+            <tr>
+                <td><span class="post-title">{{ post.title|default:"No Title" }}</span></td>
+                <td><div class="content-preview" title="{{ post.content|default:'No content' }}">{{ post.content|truncatewords:12|default:"No content" }}</div></td>
+                <td><div class="engagement-cell likes-cell">{{ post.likes|default:0 }}</div></td>
+                <td><div class="engagement-cell comments-cell">{{ post.comments|default:0 }}</div></td>
+                <td><div class="engagement-cell shares-cell">{{ post.shares|default:0 }}</div></td>
+                <td>
+                    <div class="engagement-cell total-engagement-cell">
+                        {{ post.total_engagement|default:0 }}
+                        {% if post.engagement_rating == 'high' %}
+                        <span class="performance-badge badge-high">Top</span>
+                        {% elif post.engagement_rating == 'medium' %}
+                        <span class="performance-badge badge-medium">Good</span>
+                        {% endif %}
+                    </div>
+                </td>
+                <td class="date-cell">{{ post.created_at|date:"M j, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="empty-state">
+                    No posts found for the selected criteria.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Top Performers Section -->
+    {% if top_posts %}
+    <div class="section-break"></div>
+    <h2>🏆 Top Performing Posts</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="20%">Title</th>
+                <th width="30%">Content</th>
+                <th width="10%">Engagement Score</th>
+                <th width="15%">Performance</th>
+                <th width="15%">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for post in top_posts|slice:":10" %}
+            <tr>
+                <td><span class="post-title">{{ post.title|default:"No Title" }}</span></td>
+                <td><div class="content-preview" title="{{ post.content|default:'No content' }}">{{ post.content|truncatewords:15|default:"No content" }}</div></td>
+                <td><div class="engagement-cell total-engagement-cell">{{ post.total_engagement|default:0 }}</div></td>
+                <td>
+                    {% if post.engagement_rating == 'high' %}
+                    <span class="performance-badge badge-high">Excellent</span>
+                    {% elif post.engagement_rating == 'medium' %}
+                    <span class="performance-badge badge-medium">Good</span>
+                    {% else %}
+                    <span class="performance-badge badge-low">Average</span>
+                    {% endif %}
+                </td>
+                <td class="date-cell">{{ post.created_at|date:"M j, Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Recommendations Section -->
+    <div class="section-break"></div>
+    <h2>💡 Strategic Recommendations</h2>
+    <div class="performance-summary">
+        <div class="summary-card">
+            <h3>Content Strategy</h3>
+            <div class="metric-row">
+                <span>Post Frequency:</span>
+                <span class="metric-value">
+                    {% if total_posts > 50 %}
+                    Consider focusing on quality over quantity
+                    {% elif total_posts > 20 %}
+                    Maintain current posting frequency
+                    {% else %}
+                    Increase posting frequency for better reach
+                    {% endif %}
+                </span>
+            </div>
+            <div class="metric-row">
+                <span>Engagement Focus:</span>
+                <span class="metric-value">
+                    {% if total_comments > total_likes and total_comments > total_shares %}
+                    Encourage more likes and shares
+                    {% elif total_shares > total_likes and total_shares > total_comments %}
+                    Focus on driving comments for discussions
+                    {% else %}
+                    Balanced engagement approach recommended
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Optimization Opportunities</h3>
+            <div class="metric-row">
+                <span>Content Type:</span>
+                <span class="metric-value">
+                    Analyze top performers for patterns
+                </span>
+            </div>
+            <div class="metric-row">
+                <span>Timing:</span>
+                <span class="metric-value">
+                    Review posting times for optimal engagement
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Social Analytics Dashboard Report</strong> | Confidential - For Internal Use Only</p>
+        <p>This report contains proprietary data and insights. Distribution is restricted to authorized personnel.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign Up - Social Analytics{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="page-title">Join Social Analytics</h1>
+        <p class="page-subtitle">Start analyzing your social media performance today</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <!-- Signup Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header py-4 text-white" style="background: linear-gradient(45deg, var(--success), #28a745);">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-user-plus fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3 text-center">
+                            <h3 class="mb-0">Create Your Account</h3>
+                            <p class="mb-0 opacity-75">Join thousands of brands using Social Analytics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- Benefits Alert -->
+                    <div class="alert alert-info border-0 mb-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-rocket me-3 fa-lg text-info"></i>
+                            <div>
+                                <strong>Start your free trial today!</strong> Get full access to all analytics features for 14 days.
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" id="signupForm">
+                        {% csrf_token %}
+
+                        <!-- Error Messages -->
+                        {% if form.errors %}
+                        <div class="alert alert-danger border-0 mb-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <div>
+                                    <strong>Please correct the following errors:</strong>
+                                    <ul class="mb-0 mt-2">
+                                        {% for field in form %}
+                                            {% for error in field.errors %}
+                                                <li>{{ error }}</li>
+                                            {% endfor %}
+                                        {% endfor %}
+                                        {% for error in form.non_field_errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <!-- Username -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold fs-5 mb-3">
+                                    <i class="fas fa-user me-2 text-primary"></i>Username
+                                </label>
+                                <input type="text" name="username" class="form-control form-control-lg"
+                                       placeholder="Choose your username"
+                                       required
+                                       id="usernameInput">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1 text-info"></i>
+                                    Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold fs-5 mb-3">
+                                    <i class="fas fa-envelope me-2 text-primary"></i>Email Address
+                                    <span class="text-muted fw-normal">(Optional)</span>
+                                </label>
+                                <input type="email" name="email" class="form-control form-control-lg"
+                                       placeholder="your@email.com"
+                                       id="emailInput">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1 text-info"></i>
+                                    Optional - for password recovery and notifications
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Password -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold fs-5 mb-3">
+                                    <i class="fas fa-lock me-2 text-primary"></i>Password
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" name="password1" class="form-control form-control-lg"
+                                           placeholder="Create secure password"
+                                           required
+                                           id="passwordInput">
+                                    <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-requirements mt-2">
+                                    <small class="text-muted">Password must contain:</small>
+                                    <ul class="list-unstyled mt-1 small">
+                                        <li id="lengthReq" class="text-muted">
+                                            <i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>
+                                            At least 8 characters
+                                        </li>
+                                        <li id="numberReq" class="text-muted">
+                                            <i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>
+                                            At least one number
+                                        </li>
+                                        <li id="specialReq" class="text-muted">
+                                            <i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>
+                                            At least one special character
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold fs-5 mb-3">
+                                    <i class="fas fa-lock me-2 text-primary"></i>Confirm Password
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" name="password2" class="form-control form-control-lg"
+                                           placeholder="Confirm your password"
+                                           required
+                                           id="confirmPasswordInput">
+                                    <button type="button" class="btn btn-outline-secondary" id="toggleConfirmPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text">
+                                    <i class="fas fa-shield-alt me-1 text-info"></i>
+                                    Enter the same password as before for verification
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Match Indicator -->
+                        <div class="alert alert-warning border-0 mb-4" id="passwordMatchAlert" style="display: none;">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <span id="passwordMatchText">Passwords do not match</span>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                            <label class="form-check-label small" for="termsCheck">
+                                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a>
+                                and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-success btn-lg w-100 py-3 mb-4" id="submitBtn">
+                            <i class="fas fa-user-plus me-2"></i>Create My Account
+                        </button>
+
+                        <!-- Divider -->
+                        <div class="position-relative text-center mb-4">
+                            <hr>
+                            <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted">
+                                or
+                            </span>
+                        </div>
+
+                        <!-- Login Link -->
+                        <div class="text-center">
+                            <p class="mb-2">Already have an account?</p>
+                            <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login to Your Account
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Features Card -->
+            <div class="card shadow-lg border-0 mt-4">
+                <div class="card-header py-3 text-white" style="background: linear-gradient(45deg, var(--info), #17a2b8);">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-star me-2"></i>
+                        <h5 class="mb-0">Why Join Social Analytics?</h5>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="feature-item">
+                                <i class="fas fa-chart-line fa-2x text-primary mb-2"></i>
+                                <h6>Advanced Analytics</h6>
+                                <p class="small text-muted mb-0">Deep insights into your social performance</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="feature-item">
+                                <i class="fas fa-robot fa-2x text-success mb-2"></i>
+                                <h6>AI-Powered Insights</h6>
+                                <p class="small text-muted mb-0">Smart recommendations for growth</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="feature-item">
+                                <i class="fas fa-file-export fa-2x text-warning mb-2"></i>
+                                <h6>Export Reports</h6>
+                                <p class="small text-muted mb-0">PDF and CSV exports for sharing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get DOM elements
+        const passwordInput = document.getElementById('passwordInput');
+        const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+        const togglePassword = document.getElementById('togglePassword');
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const passwordMatchAlert = document.getElementById('passwordMatchAlert');
+        const passwordMatchText = document.getElementById('passwordMatchText');
+        const submitBtn = document.getElementById('submitBtn');
+        const signupForm = document.getElementById('signupForm');
+        const termsCheck = document.getElementById('termsCheck');
+
+        // Password requirements elements
+        const lengthReq = document.getElementById('lengthReq');
+        const numberReq = document.getElementById('numberReq');
+        const specialReq = document.getElementById('specialReq');
+
+        // Toggle password visibility
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+
+        toggleConfirmPassword.addEventListener('click', function() {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+
+        // Password strength validation
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+
+            // Check length requirement
+            if (password.length >= 8) {
+                lengthReq.classList.remove('text-muted');
+                lengthReq.classList.add('text-success');
+                lengthReq.innerHTML = '<i class="fas fa-check-circle me-1 text-success"></i>At least 8 characters';
+            } else {
+                lengthReq.classList.remove('text-success');
+                lengthReq.classList.add('text-muted');
+                lengthReq.innerHTML = '<i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>At least 8 characters';
+            }
+
+            // Check number requirement
+            if (/\d/.test(password)) {
+                numberReq.classList.remove('text-muted');
+                numberReq.classList.add('text-success');
+                numberReq.innerHTML = '<i class="fas fa-check-circle me-1 text-success"></i>At least one number';
+            } else {
+                numberReq.classList.remove('text-success');
+                numberReq.classList.add('text-muted');
+                numberReq.innerHTML = '<i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>At least one number';
+            }
+
+            // Check special character requirement
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+                specialReq.classList.remove('text-muted');
+                specialReq.classList.add('text-success');
+                specialReq.innerHTML = '<i class="fas fa-check-circle me-1 text-success"></i>At least one special character';
+            } else {
+                specialReq.classList.remove('text-success');
+                specialReq.classList.add('text-muted');
+                specialReq.innerHTML = '<i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>At least one special character';
+            }
+
+            checkPasswordMatch();
+        });
+
+        // Confirm password validation
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+        function checkPasswordMatch() {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (confirmPassword === '') {
+                passwordMatchAlert.style.display = 'none';
+                return;
+            }
+
+            if (password === confirmPassword) {
+                passwordMatchAlert.style.display = 'flex';
+                passwordMatchAlert.className = 'alert alert-success border-0 mb-4';
+                passwordMatchText.innerHTML = '<i class="fas fa-check-circle me-2"></i>Passwords match!';
+            } else {
+                passwordMatchAlert.style.display = 'flex';
+                passwordMatchAlert.className = 'alert alert-warning border-0 mb-4';
+                passwordMatchText.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Passwords do not match';
+            }
+        }
+
+        // Form submission
+        signupForm.addEventListener('submit', function(e) {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            // Check password match
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                passwordMatchAlert.style.display = 'flex';
+                passwordMatchAlert.className = 'alert alert-danger border-0 mb-4';
+                passwordMatchText.innerHTML = '<i class="fas fa-times-circle me-2"></i>Please make sure passwords match before submitting';
+                confirmPasswordInput.focus();
+                return;
+            }
+
+            // Check terms agreement
+            if (!termsCheck.checked) {
+                e.preventDefault();
+                alert('Please agree to the Terms of Service and Privacy Policy to continue.');
+                termsCheck.focus();
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading me-2"></span> Creating Account...';
+        });
+
+        // Real-time username availability check (simulated)
+        const usernameInput = document.getElementById('usernameInput');
+        let usernameTimeout;
+
+        usernameInput.addEventListener('input', function() {
+            clearTimeout(usernameTimeout);
+            usernameTimeout = setTimeout(() => {
+                const username = this.value;
+                if (username.length >= 3) {
+                    // Simulate API call for username availability
+                    console.log(`Checking availability for username: ${username}`);
+                    // In a real application, you would make an AJAX request here
+                }
+            }, 500);
+        });
+
+        // Add subtle animations
+        document.querySelectorAll('.feature-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+
+<style>
+    .feature-item {
+        padding: 1.5rem 1rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    }
+
+    .loading {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255,255,255,.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .password-requirements ul li {
+        margin-bottom: 0.25rem;
+    }
+
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 2rem 1.5rem;
+        }
+
+        .btn-lg {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock %}

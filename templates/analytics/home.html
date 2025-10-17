@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Social Analytics Platform - Powerful Social Media Insights{% endblock %}
+
+{% block page_header %}
+<!-- Hero Section -->
+<div class="hero-section py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center min-vh-50 py-5">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-white mb-4">
+                    🚀 Transform Your Social Media Strategy
+                </h1>
+                <p class="lead text-white mb-4 opacity-75">
+                    Unlock powerful insights with AI-driven analytics, beautiful visualizations, and actionable intelligence for your social media performance.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'signup' %}" class="btn btn-warning btn-lg px-4 py-3 fw-semibold">
+                        <i class="fas fa-rocket me-2"></i>Start Free Trial
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-4 py-3 fw-semibold">
+                        <i class="fas fa-play-circle me-2"></i>Watch Demo
+                    </a>
+                </div>
+                <div class="mt-4 text-white-50">
+                    <small><i class="fas fa-shield-alt me-1"></i> No credit card required • 14-day free trial</small>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-visual mt-5 mt-lg-0">
+                    <div class="floating-card card shadow-lg border-0" style="transform: rotate(3deg);">
+                        <div class="card-body p-3">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary rounded-circle p-2 me-3">
+                                    <i class="fas fa-chart-line text-white"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0">Engagement Overview</h6>
+                                    <small class="text-muted">Last 30 days</small>
+                                </div>
+                                <span class="badge bg-success">+24%</span>
+                            </div>
+                            <div class="simple-chart-placeholder bg-light rounded p-2">
+                                <div class="d-flex justify-content-around align-items-end" style="height: 80px;">
+                                    <div class="bar bg-primary" style="height: 40%;"></div>
+                                    <div class="bar bg-info" style="height: 60%;"></div>
+                                    <div class="bar bg-warning" style="height: 30%;"></div>
+                                    <div class="bar bg-success" style="height: 80%;"></div>
+                                    <div class="bar bg-primary" style="height: 50%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Stats Section -->
+<div class="stats-section py-5 bg-light">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h2 class="display-5 fw-bold text-primary mb-2">500+</h2>
+                    <p class="text-muted mb-0">Active Brands</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h2 class="display-5 fw-bold text-success mb-2">1.2M</h2>
+                    <p class="text-muted mb-0">Posts Analyzed</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h2 class="display-5 fw-bold text-warning mb-2">98%</h2>
+                    <p class="text-muted mb-0">Customer Satisfaction</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h2 class="display-5 fw-bold text-info mb-2">24/7</h2>
+                    <p class="text-muted mb-0">Real-time Analytics</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div id="features" class="features-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">Powerful Features for Social Success</h2>
+            <p class="lead text-muted">Everything you need to analyze, optimize, and grow your social media presence</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card card border-0 shadow-sm h-100 hover-lift">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-primary bg-opacity-10 rounded-circle p-3 d-inline-flex mb-4">
+                            <i class="fas fa-chart-bar fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Advanced Analytics</h4>
+                        <p class="text-muted mb-3">Upload your social data (CSV/Excel) and get instant, deep insights into your performance metrics.</p>
+                        <ul class="list-unstyled text-start text-muted">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Engagement tracking</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Audience growth analysis</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Performance benchmarking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card card border-0 shadow-sm h-100 hover-lift">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-success bg-opacity-10 rounded-circle p-3 d-inline-flex mb-4">
+                            <i class="fas fa-chart-pie fa-2x text-success"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Beautiful Visualizations</h4>
+                        <p class="text-muted mb-3">Transform your data into stunning, interactive charts powered by Matplotlib & Seaborn.</p>
+                        <ul class="list-unstyled text-start text-muted">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Interactive dashboards</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Custom report generation</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Real-time data updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card card border-0 shadow-sm h-100 hover-lift">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-warning bg-opacity-10 rounded-circle p-3 d-inline-flex mb-4">
+                            <i class="fas fa-robot fa-2x text-warning"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">AI-Powered Insights</h4>
+                        <p class="text-muted mb-3">Predict trends, optimize posting times, and get personalized recommendations with our AI engine.</p>
+                        <ul class="list-unstyled text-start text-muted">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Trend prediction</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Optimal posting times</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Content recommendations</li>
+                        </ul>
+                        <span class="badge bg-info">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="how-it-works py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">How It Works</h2>
+            <p class="lead text-muted">Get started in just three simple steps</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="step-card text-center">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold fs-4">1</span>
+                    </div>
+                    <h4 class="fw-bold mb-3">Upload Your Data</h4>
+                    <p class="text-muted">Import your social media data from CSV, Excel, or connect directly to your social platforms.</p>
+                    <div class="step-visual mt-3">
+                        <i class="fas fa-file-upload fa-3x text-primary opacity-25"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="step-card text-center">
+                    <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold fs-4">2</span>
+                    </div>
+                    <h4 class="fw-bold mb-3">Analyze & Visualize</h4>
+                    <p class="text-muted">Watch as our platform transforms your data into beautiful, insightful charts and reports.</p>
+                    <div class="step-visual mt-3">
+                        <i class="fas fa-chart-line fa-3x text-success opacity-25"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="step-card text-center">
+                    <div class="step-number bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold fs-4">3</span>
+                    </div>
+                    <h4 class="fw-bold mb-3">Optimize Strategy</h4>
+                    <p class="text-muted">Use AI-powered insights to improve your content strategy and maximize engagement.</p>
+                    <div class="step-visual mt-3">
+                        <i class="fas fa-bullseye fa-3x text-warning opacity-25"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section py-5 text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-4">Ready to Transform Your Social Media Analytics?</h2>
+                <p class="lead mb-4 opacity-75">Join thousands of brands that trust our platform for their social media intelligence.</p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    <a href="{% url 'signup' %}" class="btn btn-warning btn-lg px-5 py-3 fw-semibold">
+                        <i class="fas fa-rocket me-2"></i>Start Your Free Trial
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold">
+                        <i class="fas fa-sign-in-alt me-2"></i>Existing User Login
+                    </a>
+                </div>
+                <p class="mt-3 small opacity-75">No credit card required • Full access to all features • Cancel anytime</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<style>
+    .min-vh-50 {
+        min-height: 50vh;
+    }
+
+    .hero-visual {
+        position: relative;
+    }
+
+    .floating-card {
+        animation: float 6s ease-in-out infinite;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(3deg); }
+        50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .bar {
+        width: 12%;
+        border-radius: 4px 4px 0 0;
+        transition: height 0.3s ease;
+    }
+
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+
+    .feature-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .stats-section {
+        margin-top: -50px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .step-card {
+        padding: 30px 20px;
+    }
+
+    .step-number {
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .step-card:hover .step-number {
+        transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .hero-section {
+            text-align: center;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate stats counting
+        const statElements = document.querySelectorAll('.stat-card h2');
+        statElements.forEach(stat => {
+            const target = parseInt(stat.textContent);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    stat.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    stat.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 50);
+        });
+
+        // Add scroll animation for feature cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    });
+</script>
+{% endblock %}

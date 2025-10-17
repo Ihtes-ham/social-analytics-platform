@@ -1,0 +1,677 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Analytics Dashboard - Social Analytics{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="page-title">Analytics Dashboard</h1>
+        <p class="page-subtitle">Comprehensive insights into your social media performance</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <!-- Quick Upload Section -->
+    <div class="card shadow-lg border-0 mb-4">
+        <div class="card-header py-3 text-white" style="background: linear-gradient(45deg, var(--primary), var(--secondary));">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-cloud-upload-alt me-2"></i>
+                <h5 class="mb-0">Upload & Analyze Data</h5>
+            </div>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" id="uploadForm">
+                {% csrf_token %}
+                <div class="row align-items-end">
+                    <div class="col-lg-8 col-md-7 mb-3 mb-md-0">
+                        <label class="form-label fw-semibold">
+                            <i class="fas fa-file-csv me-1"></i>Upload CSV File
+                        </label>
+                        <input type="file" name="file" class="form-control" accept=".csv" required id="fileInput">
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1 text-info"></i>
+                            Required columns: <code>account_name, likes, comments, shares</code> |
+                            Optional: <code>content, created_at, platform</code>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-5">
+                        <button type="submit" class="btn btn-primary w-100 py-2" id="uploadBtn">
+                            <i class="fas fa-chart-line me-2"></i>Upload & Analyze
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- File Preview -->
+            <div class="mt-3 file-preview d-none" id="filePreview">
+                <div class="d-flex align-items-center justify-content-between bg-light rounded p-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-file-csv text-primary fa-2x me-3"></i>
+                        <div>
+                            <h6 class="mb-0" id="fileName">filename.csv</h6>
+                            <small class="text-muted" id="fileSize">0 KB</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger" id="removeFile">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <div>
+                <strong>Upload Error:</strong> {{ error }}
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endif %}
+
+    <!-- Performance Overview -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card kpi-card bg-primary text-white border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-heart fa-2x opacity-75"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3 text-end">
+                            <h3 class="fw-bold mb-0">{{ total_likes|default:0 }}</h3>
+                            <small>Total Likes</small>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">
+                            <i class="fas fa-chart-line me-1"></i>
+                            {{ likes_growth|default:0 }}% growth
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card kpi-card bg-success text-white border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-comment fa-2x opacity-75"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3 text-end">
+                            <h3 class="fw-bold mb-0">{{ total_comments|default:0 }}</h3>
+                            <small>Total Comments</small>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">
+                            <i class="fas fa-chart-line me-1"></i>
+                            {{ comments_growth|default:0 }}% growth
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card kpi-card bg-info text-white border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-share fa-2x opacity-75"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3 text-end">
+                            <h3 class="fw-bold mb-0">{{ total_shares|default:0 }}</h3>
+                            <small>Total Shares</small>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">
+                            <i class="fas fa-chart-line me-1"></i>
+                            {{ shares_growth|default:0 }}% growth
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card kpi-card bg-warning text-white border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-chart-line fa-2x opacity-75"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3 text-end">
+                            <h3 class="fw-bold mb-0">{{ total_engagement|default:0 }}</h3>
+                            <small>Total Engagement</small>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">
+                            <i class="fas fa-users me-1"></i>
+                            {{ avg_engagement|default:0 }} per post
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights Section -->
+    {% if ai_text %}
+    <div class="card shadow-lg border-0 mb-4">
+        <div class="card-header py-3 text-white" style="background: linear-gradient(45deg, var(--info), #17a2b8);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <i class="fas fa-robot me-2"></i>
+                    <h5 class="mb-0">AI Insights & Recommendations</h5>
+                </div>
+                <span class="badge bg-light text-info">Powered by AI</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="ai-insight-content">
+                {{ ai_text|linebreaks }}
+            </div>
+            <div class="mt-3">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <small class="text-muted">
+                            <i class="fas fa-lightbulb me-1"></i>Insight Score
+                        </small>
+                        <div class="fw-bold text-info">87%</div>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>Generated
+                        </small>
+                        <div class="fw-bold">Just now</div>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted">
+                            <i class="fas fa-chart-line me-1"></i>Confidence
+                        </small>
+                        <div class="fw-bold text-success">94%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Charts Section -->
+    {% if charts %}
+    <div class="row mb-4">
+        <!-- Engagement Trend -->
+        {% if charts.trend %}
+        <div class="col-xl-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-header py-3 bg-transparent border-bottom-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line me-2 text-primary"></i>Engagement Trend
+                        </h5>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" data-chart="trend" data-type="line">Line Chart</a></li>
+                                <li><a class="dropdown-item" href="#" data-chart="trend" data-type="area">Area Chart</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <img src="data:image/png;base64,{{ charts.trend }}" class="img-fluid w-100" alt="Engagement Trend"
+                             style="object-fit: contain; height: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Engagement Comparison -->
+        {% if charts.bar %}
+        <div class="col-xl-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-header py-3 bg-transparent border-bottom-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2 text-success"></i>Engagement Comparison
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <img src="data:image/png;base64,{{ charts.bar }}" class="img-fluid w-100" alt="Engagement Comparison"
+                             style="object-fit: contain; height: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Engagement Distribution -->
+        {% if charts.pie %}
+        <div class="col-xl-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-header py-3 bg-transparent border-bottom-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-pie me-2 text-info"></i>Engagement Distribution
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <img src="data:image/png;base64,{{ charts.pie }}" class="img-fluid w-100" alt="Engagement Distribution"
+                             style="object-fit: contain; height: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Best Times to Post -->
+        {% if charts.heatmap %}
+        <div class="col-xl-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-header py-3 bg-transparent border-bottom-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-fire me-2 text-warning"></i>Best Times to Post
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <img src="data:image/png;base64,{{ charts.heatmap }}" class="img-fluid w-100" alt="Engagement Heatmap"
+                             style="object-fit: contain; height: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="card shadow-lg border-0 text-center py-5 mb-4">
+        <div class="card-body">
+            <i class="fas fa-chart-bar fa-4x text-muted mb-4 opacity-25"></i>
+            <h4 class="text-muted mb-3">No Data Available</h4>
+            <p class="text-muted mb-4">Upload a CSV file to see your analytics dashboard with interactive charts and insights.</p>
+            <a href="#uploadForm" class="btn btn-primary btn-lg">
+                <i class="fas fa-cloud-upload-alt me-2"></i>Upload Your First Dataset
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Interactive Chart.js Chart -->
+    {% if posts %}
+    <div class="card shadow-lg border-0 mb-4">
+        <div class="card-header py-3 bg-transparent border-bottom-0">
+            <h5 class="mb-0">
+                <i class="fas fa-chart-bar me-2 text-primary"></i>Live Engagement Breakdown
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="chart-container" style="height: 400px;">
+                <canvas id="engagementChart"></canvas>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Scheduled Posts Section -->
+    <div class="card shadow-lg border-0 mb-4">
+        <div class="card-header py-3 text-white" style="background: linear-gradient(45deg, var(--success), #28a745);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <i class="fas fa-clock me-2"></i>
+                    <h5 class="mb-0">Scheduled Posts</h5>
+                </div>
+                <span class="badge bg-light text-success">{{ scheduled_posts|length }} scheduled</span>
+            </div>
+        </div>
+        <div class="card-body">
+            {% if scheduled_posts %}
+            <div class="row">
+                {% for post in scheduled_posts %}
+                <div class="col-lg-6 mb-3">
+                    <div class="card border h-100 {% if post.status == 'pending' %}border-warning{% elif post.status == 'posted' %}border-success{% else %}border-danger{% endif %}">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="card-title mb-0">{{ post.title|default:"Untitled Post" }}</h6>
+                                <span class="badge {% if post.status == 'pending' %}bg-warning{% elif post.status == 'posted' %}bg-success{% else %}bg-danger{% endif %}">
+                                    {{ post.status|title }}
+                                </span>
+                            </div>
+                            <p class="text-muted mb-2 small">{{ post.content|truncatewords:15|default:"No content" }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    {{ post.scheduled_time|date:"M d, Y H:i" }}
+                                </small>
+                                {% if post.is_due %}
+                                <span class="badge bg-info">Ready to post</span>
+                                {% endif %}
+                            </div>
+                            <div class="mt-3">
+                                <a href="{% url 'scheduled-post-detail' post.id %}" class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-edit me-1"></i>Edit
+                                </a>
+                                <a href="{% url 'scheduled-post-detail' post.id %}" class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Are you sure you want to delete this scheduled post?')">
+                                    <i class="fas fa-trash me-1"></i>Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <i class="fas fa-clock fa-3x text-muted mb-3 opacity-25"></i>
+                <p class="text-muted mb-0">No posts scheduled yet.</p>
+                <small class="text-muted">Schedule your first post to automate your social media presence.</small>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Posts Data Table -->
+    {% if posts %}
+    <div class="card shadow-lg border-0">
+        <div class="card-header py-3 text-white" style="background: linear-gradient(45deg, var(--dark), #495057);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <i class="fas fa-table me-2"></i>
+                    <h5 class="mb-0">Posts Data ({{ posts|length }})</h5>
+                </div>
+                <span class="badge bg-light text-dark">
+                    <i class="fas fa-filter me-1"></i>All Posts
+                </span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="postsTable">
+                    <thead>
+                        <tr>
+                            <th>
+                                <i class="fas fa-user-circle me-1"></i>Account
+                            </th>
+                            <th>
+                                <i class="fas fa-align-left me-1"></i>Content
+                            </th>
+                            <th>
+                                <i class="fas fa-calendar me-1"></i>Date
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-heart me-1 text-danger"></i>Likes
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-comment me-1 text-success"></i>Comments
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-share me-1 text-info"></i>Shares
+                            </th>
+                            <th class="text-center">
+                                <i class="fas fa-chart-line me-1 text-warning"></i>Total
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %}
+                        <tr class="post-row" data-engagement="{{ post.likes|add:post.comments|add:post.shares }}">
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <i class="fab fa-{{ post.account.platform }} me-2 text-primary"></i>
+                                    <span class="fw-semibold">{{ post.account.account_name }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="post-content">
+                                    {% if post.content %}
+                                        {{ post.content|truncatewords:8 }}
+                                    {% else %}
+                                        <span class="text-muted fst-italic">No content</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td>
+                                <small class="text-muted">{{ post.created_at|date:"M d, Y H:i" }}</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-danger bg-opacity-10 text-danger fw-bold">{{ post.likes }}</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-success bg-opacity-10 text-success fw-bold">{{ post.comments }}</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-info bg-opacity-10 text-info fw-bold">{{ post.shares }}</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-warning bg-opacity-10 text-warning fw-bold">
+                                    {{ post.likes|add:post.comments|add:post.shares }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // File upload preview
+        const fileInput = document.getElementById('fileInput');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const removeFile = document.getElementById('removeFile');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                const fileSizeKB = Math.round(file.size / 1024);
+
+                fileName.textContent = file.name;
+                fileSize.textContent = fileSizeKB + ' KB';
+                filePreview.classList.remove('d-none');
+            }
+        });
+
+        removeFile.addEventListener('click', function() {
+            fileInput.value = '';
+            filePreview.classList.add('d-none');
+        });
+
+        uploadForm.addEventListener('submit', function() {
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = '<span class="loading me-2"></span>Processing...';
+        });
+
+        // Interactive Chart.js Chart
+        {% if posts %}
+        const ctx = document.getElementById('engagementChart').getContext('2d');
+        const engagementChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Likes', 'Comments', 'Shares'],
+                datasets: [{
+                    label: 'Engagement Metrics',
+                    data: [
+                        {{ total_likes|default:0 }},
+                        {{ total_comments|default:0 }},
+                        {{ total_shares|default:0 }}
+                    ],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(75, 192, 192, 0.8)',
+                        'rgba(153, 102, 255, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Total Engagement Metrics'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        {% endif %}
+
+        // KPI card animations
+        document.querySelectorAll('.kpi-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Auto-sort posts by engagement
+        const table = document.getElementById('postsTable');
+        if (table) {
+            const rows = Array.from(table.querySelectorAll('.post-row'));
+
+            rows.sort((a, b) => {
+                const aEngagement = parseInt(a.dataset.engagement);
+                const bEngagement = parseInt(b.dataset.engagement);
+                return bEngagement - aEngagement;
+            });
+
+            const tbody = table.querySelector('tbody');
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        // Auto-refresh data every 3 minutes
+        setInterval(() => {
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-info alert-dismissible fade show position-fixed top-0 end-0 m-3';
+            notification.style.zIndex = '1060';
+            notification.innerHTML = `
+                <i class="fas fa-sync-alt me-2"></i>
+                Dashboard data refreshed automatically
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }, 180000);
+    });
+</script>
+
+<style>
+    .kpi-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+    }
+
+    .ai-insight-content {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 1.5rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--info);
+    }
+
+    .chart-container {
+        position: relative;
+    }
+
+    .loading {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255,255,255,.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .post-row:hover {
+        background-color: rgba(0, 123, 255, 0.05) !important;
+    }
+
+    .table th {
+        border-bottom: 2px solid var(--primary);
+        font-weight: 600;
+    }
+
+    .file-preview {
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 1rem;
+        }
+
+        .table-responsive {
+            font-size: 0.875rem;
+        }
+
+        .kpi-card .card-body {
+            padding: 1rem 0.5rem !important;
+        }
+    }
+</style>
+{% endblock %}

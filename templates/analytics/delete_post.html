@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Delete Post - Social Analytics{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="page-title">Delete Post</h1>
+        <p class="page-subtitle">Confirm post deletion</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <!-- Delete Confirmation Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header py-4 text-white position-relative" style="background: linear-gradient(45deg, #dc3545, #c82333);">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-trash-alt fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3 text-center">
+                            <h3 class="mb-0">Confirm Deletion</h3>
+                            <p class="mb-0 opacity-75">Permanent removal of post data</p>
+                        </div>
+                    </div>
+                    <div class="position-absolute top-0 end-0 mt-3 me-3">
+                        <span class="badge bg-light text-danger fs-6">Danger Zone</span>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- Warning Header -->
+                    <div class="text-center mb-4">
+                        <div class="warning-icon mb-3">
+                            <i class="fas fa-exclamation-triangle fa-4x text-warning"></i>
+                        </div>
+                        <h4 class="text-danger fw-bold mb-2">Are you absolutely sure?</h4>
+                        <p class="text-muted">This action cannot be undone. This will permanently delete the post and all associated data.</p>
+                    </div>
+
+                    <!-- Post Details Card -->
+                    <div class="card border-warning mb-4">
+                        <div class="card-header bg-warning bg-opacity-10 border-warning">
+                            <h5 class="mb-0 text-warning">
+                                <i class="fas fa-file-alt me-2"></i>Post Details
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h6 class="fw-bold text-dark mb-2">{{ post.title|default:"Untitled Post" }}</h6>
+                                    <p class="text-muted mb-3">{{ post.content|truncatewords:25|default:"No content" }}</p>
+
+                                    <div class="d-flex flex-wrap gap-3 text-sm">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-heart text-danger me-2"></i>
+                                            <span class="fw-semibold">{{ post.likes|default:0 }} likes</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-comment text-info me-2"></i>
+                                            <span class="fw-semibold">{{ post.comments|default:0 }} comments</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-share text-success me-2"></i>
+                                            <span class="fw-semibold">{{ post.shares|default:0 }} shares</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 border-start">
+                                    <div class="ps-3">
+                                        <div class="mb-3">
+                                            <small class="text-muted d-block">Account</small>
+                                            <div class="d-flex align-items-center mt-1">
+                                                <i class="fas fa-user-circle me-2 text-primary"></i>
+                                                <span class="fw-semibold">{{ post.account.account_name }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted d-block">Platform</small>
+                                            <div class="d-flex align-items-center mt-1">
+                                                <i class="fab fa-{{ post.account.platform }} me-2 text-primary"></i>
+                                                <span class="fw-semibold text-capitalize">{{ post.account.platform }}</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted d-block">Created</small>
+                                            <div class="d-flex align-items-center mt-1">
+                                                <i class="fas fa-calendar me-2 text-primary"></i>
+                                                <span class="fw-semibold">{{ post.created_at|date:"M d, Y" }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact Analysis -->
+                    <div class="alert alert-danger border-0 mb-4">
+                        <div class="d-flex">
+                            <i class="fas fa-radiation-alt fa-2x me-3 mt-1 text-danger"></i>
+                            <div>
+                                <h6 class="alert-heading mb-2">Data Loss Impact</h6>
+                                <ul class="mb-0 ps-3">
+                                    <li>Post content and engagement data will be permanently removed</li>
+                                    <li>This action will affect your analytics and reporting</li>
+                                    <li>Deleted data cannot be recovered through backup</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Check -->
+                    <div class="card border-danger mb-4">
+                        <div class="card-body">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                                <label class="form-check-label fw-semibold text-danger" for="confirmDelete">
+                                    I understand that this action cannot be undone and I accept full responsibility for this deletion.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <form method="POST" id="deleteForm">
+                        {% csrf_token %}
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center border-top pt-4">
+                            <div class="mb-3 mb-md-0">
+                                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                </a>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-primary btn-lg" onclick="history.back()">
+                                    <i class="fas fa-undo me-2"></i>Go Back
+                                </button>
+                                <button type="submit" class="btn btn-danger btn-lg px-4" id="deleteBtn" disabled>
+                                    <i class="fas fa-trash-alt me-2"></i>Permanently Delete
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Alternative Actions -->
+            <div class="card mt-4 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h6 class="mb-3">Not sure about deletion? Consider these alternatives:</h6>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="{% url 'edit_post' post.id %}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-edit me-1"></i>Edit Post Instead
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-chart-bar me-1"></i>View in Dashboard
+                        </a>
+                        <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#archiveModal">
+                            <i class="fas fa-archive me-1"></i>Archive Post
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Archive Modal (Placeholder) -->
+<div class="modal fade" id="archiveModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Archive Post</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Archive functionality is coming soon! This will allow you to hide the post without deleting its data.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const confirmCheckbox = document.getElementById('confirmDelete');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const deleteForm = document.getElementById('deleteForm');
+
+        // Enable/disable delete button based on confirmation
+        confirmCheckbox.addEventListener('change', function() {
+            deleteBtn.disabled = !this.checked;
+        });
+
+        // Enhanced delete confirmation
+        deleteForm.addEventListener('submit', function(e) {
+            if (!confirmCheckbox.checked) {
+                e.preventDefault();
+                showAlert('Please confirm that you understand this action cannot be undone.', 'warning');
+                return;
+            }
+
+            // Additional confirmation for important posts
+            const likes = {{ post.likes|default:0 }};
+            if (likes > 100) {
+                e.preventDefault();
+                const userConfirmed = confirm(`This post has ${likes} likes. Are you absolutely sure you want to delete this high-performing content?`);
+                if (userConfirmed) {
+                    proceedWithDeletion();
+                }
+                return;
+            }
+
+            proceedWithDeletion();
+        });
+
+        function proceedWithDeletion() {
+            // Show loading state
+            deleteBtn.disabled = true;
+            deleteBtn.innerHTML = '<span class="loading me-2"></span> Deleting...';
+
+            // Add a small delay to show the loading state
+            setTimeout(() => {
+                deleteForm.submit();
+            }, 1000);
+        }
+
+        function showAlert(message, type) {
+            // Remove existing alerts
+            const existingAlert = document.querySelector('.alert-dismissible');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+
+            // Create new alert
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show mt-3`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            deleteForm.parentNode.insertBefore(alert, deleteForm.nextSibling);
+
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                if (alert.parentNode) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // Add platform-specific icons
+        const platformElement = document.querySelector('.fa-{{ post.account.platform }}');
+        if (platformElement) {
+            // Ensure the platform icon is valid, fallback to globe
+            const platformIcon = getPlatformIcon('{{ post.account.platform }}');
+            platformElement.className = platformIcon + ' me-2 text-primary';
+        }
+
+        function getPlatformIcon(platform) {
+            const icons = {
+                'facebook': 'fab fa-facebook-f',
+                'twitter': 'fab fa-twitter',
+                'instagram': 'fab fa-instagram',
+                'linkedin': 'fab fa-linkedin-in',
+                'youtube': 'fab fa-youtube',
+                'tiktok': 'fab fa-tiktok',
+                'pinterest': 'fab fa-pinterest'
+            };
+            return icons[platform] || 'fas fa-globe';
+        }
+    });
+</script>
+
+<style>
+    .warning-icon {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .loading {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255,255,255,.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .card-header {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+        transform: translateX(-100%);
+        animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+        100% { transform: translateX(100%); }
+    }
+
+    .btn-danger:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .border-warning {
+        border-color: #ffc107 !important;
+    }
+</style>
+{% endblock %}

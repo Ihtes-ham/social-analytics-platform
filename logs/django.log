@@ -1,0 +1,342 @@
+INFO 2025-10-13 21:27:35,480 autoreload 50541 137642324932416 Watching for file changes with StatReloader
+INFO 2025-10-13 21:29:08,175 autoreload 50775 138848164833088 Watching for file changes with StatReloader
+INFO 2025-10-13 21:29:14,749 basehttp 50775 138847179663040 "GET / HTTP/1.1" 301 0
+INFO 2025-10-13 21:29:14,756 basehttp 50775 138847090370240 code 400, message Bad request version ('É\\N%\x9a*ÄÙ`\x10')
+ERROR 2025-10-13 21:29:14,756 basehttp 50775 138847090370240 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:29:14,759 basehttp 50775 138847090370240 code 400, message Bad request version ('c¶\x17²\x96FdÀp¿\x08\x04`,\x03\x8f\x90\x11ÞÀIÜ')
+ERROR 2025-10-13 21:29:14,759 basehttp 50775 138847090370240 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:29:20,175 basehttp 50775 138847090370240 code 400, message Bad request version ('ãÌ')
+ERROR 2025-10-13 21:29:20,175 basehttp 50775 138847090370240 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:29:20,180 basehttp 50775 138847090370240 code 400, message Bad request version ('ÄÆ\x81T\x10¦\x90ëÏ\x8cW=·àN\x19\x81^;')
+ERROR 2025-10-13 21:29:20,181 basehttp 50775 138847090370240 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:29:20,185 basehttp 50775 138847081977536 code 400, message Bad request version ('6ï\x18h\x95ÛñÃ\x87F\x00')
+ERROR 2025-10-13 21:29:20,186 basehttp 50775 138847081977536 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:29:20,191 basehttp 50775 138847081977536 code 400, message Bad request version ('\x9a»Á\x10ÏÆ')
+ERROR 2025-10-13 21:29:20,192 basehttp 50775 138847081977536 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:30:25,308 basehttp 50775 138847098762944 "GET / HTTP/1.1" 301 0
+INFO 2025-10-13 21:30:25,325 basehttp 50775 138847098762944 code 400, message Bad request version ('\x1a\x1a\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06Szz\x00\x00\x00')
+ERROR 2025-10-13 21:30:25,326 basehttp 50775 138847098762944 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:30:25,335 basehttp 50775 138847081977536 code 400, message Bad request version ('ÙpbA´ËÀyÀê\x8a\x8aücB')
+ERROR 2025-10-13 21:30:25,335 basehttp 50775 138847081977536 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:33:20,625 autoreload 51052 124190267893568 Watching for file changes with StatReloader
+INFO 2025-10-13 21:33:24,624 basehttp 51052 124189282682560 "GET / HTTP/1.1" 301 0
+INFO 2025-10-13 21:33:24,629 basehttp 51052 124189282682560 code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+ERROR 2025-10-13 21:33:24,630 basehttp 51052 124189282682560 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:33:24,632 basehttp 51052 124189282682560 code 400, message Bad HTTP/0.9 request type ('\x16\x03\x01\x06À\x01\x00\x06¼\x03\x03j(\x9ex\x91\x03bc4[\x90\x91!a')
+ERROR 2025-10-13 21:33:24,632 basehttp 51052 124189282682560 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:36:29,162 autoreload 51280 132298673338176 Watching for file changes with StatReloader
+INFO 2025-10-13 21:36:33,092 basehttp 51280 132297688200896 "GET / HTTP/1.1" 301 0
+INFO 2025-10-13 21:36:33,097 basehttp 51280 132297688200896 code 400, message Bad request version ('å\x1a\x8d\x94Y0È\x9c¯q(\x159\x90¾6,Ð\x84åïóÂ\x9bË\x07\x89')
+ERROR 2025-10-13 21:36:33,098 basehttp 51280 132297688200896 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:36:33,099 basehttp 51280 132297688200896 code 400, message Bad HTTP/0.9 request type ('\x16\x03\x01\x07\x00\x01\x00\x06ü\x03\x03\x13\x9e9¡üú(üR\x84\x98õH#ñý\x19\x81\x84')
+ERROR 2025-10-13 21:36:33,100 basehttp 51280 132297688200896 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:37:16,086 basehttp 51280 132297688200896 code 400, message Bad request version ('k\x05ÅwÐ|KjàÖ')
+ERROR 2025-10-13 21:37:16,087 basehttp 51280 132297688200896 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:37:16,089 basehttp 51280 132297688200896 code 400, message Bad request version ('Â\x89e\x03û\x1a\x04\x10É*\x1a\x95DòÊ¯\x1aPÛ§4\x02ç')
+ERROR 2025-10-13 21:37:16,089 basehttp 51280 132297688200896 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:40:12,867 autoreload 52396 135768656627520 Watching for file changes with StatReloader
+ERROR 2025-10-13 21:40:16,085 log 52396 135767672485568 Invalid HTTP_HOST header: '0.0.0.0:8080'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/utils/deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/middleware/security.py", line 28, in process_request
+    host = self.redirect_host or request.get_host()
+                                 ~~~~~~~~~~~~~~~~^^
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/http/request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0.0.0.0:8080'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+WARNING 2025-10-13 21:40:16,091 basehttp 52396 135767672485568 "GET / HTTP/1.1" 400 143
+ERROR 2025-10-13 21:40:16,123 log 52396 135767664092864 Invalid HTTP_HOST header: '0.0.0.0:8080'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/utils/deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/middleware/security.py", line 28, in process_request
+    host = self.redirect_host or request.get_host()
+                                 ~~~~~~~~~~~~~~~~^^
+  File "/home/muhammad-ihtesham/social_analytics/venv/lib/python3.13/site-packages/django/http/request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0.0.0.0:8080'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+WARNING 2025-10-13 21:40:16,126 basehttp 52396 135767664092864 "GET /favicon.ico HTTP/1.1" 400 143
+INFO 2025-10-13 21:42:28,292 autoreload 52396 135768656627520 /home/muhammad-ihtesham/social_analytics/analytics_project/settings.py changed, reloading.
+INFO 2025-10-13 21:42:29,173 autoreload 52657 125760784676672 Watching for file changes with StatReloader
+INFO 2025-10-13 21:42:32,846 basehttp 52657 125759799436992 "GET / HTTP/1.1" 301 0
+INFO 2025-10-13 21:42:32,850 basehttp 52657 125759799436992 code 400, message Bad request version ('îÛ¯\x95L¥µ\x87w¬iÍC\x94q¯ô¾¾9½á±¨`v\x00Ñ¼\x9b^t¡P:~jP®·(&a\x02X%ei5ZZG¬qªÔ}sVË\x80\x07=Lces!jÏÐ2j©¶G\x17\x9dÜZ\x8c&\x84?\x83é{\x07Ö\x01sw\x95')
+ERROR 2025-10-13 21:42:32,851 basehttp 52657 125759799436992 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:42:32,853 basehttp 52657 125759799436992 code 400, message Bad request version ("b'")
+ERROR 2025-10-13 21:42:32,853 basehttp 52657 125759799436992 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:42:42,939 autoreload 52657 125760784676672 /home/muhammad-ihtesham/social_analytics/analytics_project/settings.py changed, reloading.
+INFO 2025-10-13 21:42:43,631 autoreload 52741 137331725621056 Watching for file changes with StatReloader
+INFO 2025-10-13 21:45:29,849 autoreload 52741 137331725621056 /home/muhammad-ihtesham/social_analytics/analytics_project/settings.py changed, reloading.
+INFO 2025-10-13 21:45:30,569 autoreload 52898 136797267478336 Watching for file changes with StatReloader
+INFO 2025-10-13 21:45:34,217 basehttp 52898 136796283303616 code 400, message Bad request version (':ö\x0e\x84-Ò¨[ªïÅ')
+ERROR 2025-10-13 21:45:34,217 basehttp 52898 136796283303616 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:45:34,219 basehttp 52898 136796283303616 code 400, message Bad request version ('Bà:')
+ERROR 2025-10-13 21:45:34,219 basehttp 52898 136796283303616 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:46:41,871 basehttp 52898 136796274910912 code 400, message Bad request syntax ('\x16\x03\x01\x06À\x01\x00\x06¼\x03\x031vË|Õ´í¡\x88ªÏ\x95ü\x97#Ð¡}')
+ERROR 2025-10-13 21:46:41,871 basehttp 52898 136796274910912 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:46:41,874 basehttp 52898 136796274910912 code 400, message Bad request version ('8²ÇJÊZ¢fÂ9\x8aU,S\x03\x82;ÇKuf\x92J\x9d£÷¥Ka®\x18Z´!Ø')
+ERROR 2025-10-13 21:46:41,874 basehttp 52898 136796274910912 You're accessing the development server over HTTPS, but it only supports HTTP.
+INFO 2025-10-13 21:48:21,472 autoreload 54527 132117012711232 Watching for file changes with StatReloader
+INFO 2025-10-13 21:48:28,513 basehttp 54527 132116027434688 "GET / HTTP/1.1" 200 5962
+INFO 2025-10-13 21:48:28,551 basehttp 54527 132115945486016 "GET / HTTP/1.1" 200 5962
+WARNING 2025-10-13 21:48:29,920 log 54527 132116027434688 Not Found: /favicon.ico
+WARNING 2025-10-13 21:48:29,921 basehttp 54527 132116027434688 "GET /favicon.ico HTTP/1.1" 404 7843
+INFO 2025-10-13 21:48:43,274 basehttp 54527 132116027434688 "GET /accounts/signup/ HTTP/1.1" 200 7496
+INFO 2025-10-13 21:49:14,829 basehttp 54527 132116027434688 "POST /accounts/signup/ HTTP/1.1" 302 0
+INFO 2025-10-13 21:49:14,838 basehttp 54527 132116027434688 "GET / HTTP/1.1" 200 7474
+ERROR 2025-10-13 21:49:20,568 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:49:20,581 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 8997
+INFO 2025-10-13 21:49:23,537 basehttp 54527 132116027434688 "GET /posts/create/ HTTP/1.1" 200 8935
+INFO 2025-10-13 21:49:33,434 basehttp 54527 132116027434688 "GET /upload-csv/ HTTP/1.1" 200 10385
+ERROR 2025-10-13 21:49:39,316 utils 54527 132116027434688 Error in generate_ai_insight: '>' not supported between instances of 'NoneType' and 'int'
+INFO 2025-10-13 21:49:39,327 basehttp 54527 132116027434688 "GET /dashboard/advanced/ HTTP/1.1" 200 10274
+ERROR 2025-10-13 21:49:45,953 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:49:45,957 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 8997
+INFO 2025-10-13 21:50:12,074 cache_utils 54527 132116027434688 Cleared analytics cache for user: 1
+INFO 2025-10-13 21:50:12,075 basehttp 54527 132116027434688 "POST /dashboard/ HTTP/1.1" 302 0
+ERROR 2025-10-13 21:50:12,087 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:50:12,103 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 13804
+INFO 2025-10-13 21:50:30,873 basehttp 54527 132116027434688 "GET /upload-csv/ HTTP/1.1" 200 10385
+INFO 2025-10-13 21:50:34,724 basehttp 54527 132116027434688 "GET /dashboard/advanced/ HTTP/1.1" 200 13025
+INFO 2025-10-13 21:50:48,089 basehttp 54527 132116027434688 "GET /export/pdf/? HTTP/1.1" 200 6846
+INFO 2025-10-13 21:51:13,795 basehttp 54527 132116027434688 "GET /posts/create/ HTTP/1.1" 200 9664
+INFO 2025-10-13 21:51:20,124 basehttp 54527 132116027434688 "GET /dashboard/advanced/ HTTP/1.1" 200 13025
+ERROR 2025-10-13 21:51:25,904 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:51:25,911 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 13318
+INFO 2025-10-13 21:51:41,297 cache_utils 54527 132116027434688 Cleared analytics cache for user: 1
+INFO 2025-10-13 21:51:41,298 basehttp 54527 132116027434688 "POST /dashboard/ HTTP/1.1" 302 0
+ERROR 2025-10-13 21:51:41,308 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:51:41,321 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 16114
+ERROR 2025-10-13 21:51:56,497 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:51:56,516 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 15628
+INFO 2025-10-13 21:51:58,048 basehttp 54527 132116027434688 "GET /posts/create/ HTTP/1.1" 200 8997
+INFO 2025-10-13 21:51:59,472 basehttp 54527 132116027434688 "GET /upload-csv/ HTTP/1.1" 200 10385
+INFO 2025-10-13 21:52:10,012 basehttp 54527 132116027434688 "POST /upload-csv/ HTTP/1.1" 302 0
+ERROR 2025-10-13 21:52:10,031 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:52:10,053 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 18424
+INFO 2025-10-13 21:52:22,866 basehttp 54527 132116027434688 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+ERROR 2025-10-13 21:52:30,373 views 54527 132116027434688 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:52:30,419 basehttp 54527 132116027434688 "GET /dashboard/ HTTP/1.1" 200 17938
+INFO 2025-10-13 21:52:48,911 autoreload 55749 132990332032832 Watching for file changes with StatReloader
+WARNING 2025-10-13 21:52:55,562 base 55749 132989350016704 Session data corrupted
+INFO 2025-10-13 21:52:55,564 basehttp 55749 132989350016704 "GET / HTTP/1.1" 200 5962
+WARNING 2025-10-13 21:52:56,708 log 55749 132989350016704 Not Found: /favicon.ico
+WARNING 2025-10-13 21:52:56,714 base 55749 132989350016704 Session data corrupted
+INFO 2025-10-13 21:52:56,716 basehttp 55749 132989350016704 "GET / HTTP/1.1" 200 5962
+WARNING 2025-10-13 21:53:01,268 base 55749 132989350016704 Session data corrupted
+INFO 2025-10-13 21:53:01,270 basehttp 55749 132989350016704 "GET /accounts/login/ HTTP/1.1" 200 6737
+WARNING 2025-10-13 21:53:14,069 base 55749 132989350016704 Session data corrupted
+INFO 2025-10-13 21:53:14,108 basehttp 55749 132989350016704 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-10-13 21:53:14,565 category 55749 132989350016704 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+INFO 2025-10-13 21:53:14,571 category 55749 132989350016704 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+ERROR 2025-10-13 21:53:16,205 utils 55749 132989350016704 Error generating platform analysis chart: Cannot resolve keyword 'engagement' into field. Choices are: account, account_id, campaign, comments, content, created_at, ctr, engagement_rate, followers_at_post, id, impressions, likes, post_type, reach, saves, scheduled_time, shares, title
+ERROR 2025-10-13 21:53:16,209 views 55749 132989350016704 Error calculating dashboard stats: name 'Count' is not defined
+WARNING 2025-10-13 21:53:16,235 performance 55749 132989350016704 SLOW OPERATION: dashboard_load took 2.12s
+INFO 2025-10-13 21:53:16,236 basehttp 55749 132989350016704 "GET /dashboard/ HTTP/1.1" 200 294193
+INFO 2025-10-13 21:53:32,250 basehttp 55749 132989350016704 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+ERROR 2025-10-13 21:53:52,580 views 55749 132989350016704 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:53:52,607 basehttp 55749 132989350016704 "GET /dashboard/ HTTP/1.1" 200 294193
+INFO 2025-10-13 21:54:12,154 autoreload 56687 130345827751744 Watching for file changes with StatReloader
+WARNING 2025-10-13 21:54:18,105 base 56687 130344842544832 Session data corrupted
+INFO 2025-10-13 21:54:18,108 basehttp 56687 130344842544832 "GET / HTTP/1.1" 200 5962
+WARNING 2025-10-13 21:54:18,955 log 56687 130344842544832 Not Found: /favicon.ico
+WARNING 2025-10-13 21:54:21,131 base 56687 130344842544832 Session data corrupted
+INFO 2025-10-13 21:54:21,132 basehttp 56687 130344842544832 "GET /accounts/signup/ HTTP/1.1" 200 7496
+WARNING 2025-10-13 21:54:24,426 base 56687 130344842544832 Session data corrupted
+INFO 2025-10-13 21:54:24,428 basehttp 56687 130344842544832 "GET /accounts/login/ HTTP/1.1" 200 6737
+WARNING 2025-10-13 21:54:44,239 base 56687 130344842544832 Session data corrupted
+INFO 2025-10-13 21:54:44,276 basehttp 56687 130344842544832 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-10-13 21:54:44,697 category 56687 130344842544832 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+INFO 2025-10-13 21:54:44,706 category 56687 130344842544832 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+ERROR 2025-10-13 21:54:46,313 utils 56687 130344842544832 Error generating platform analysis chart: Cannot resolve keyword 'engagement' into field. Choices are: account, account_id, campaign, comments, content, created_at, ctr, engagement_rate, followers_at_post, id, impressions, likes, post_type, reach, saves, scheduled_time, shares, title
+ERROR 2025-10-13 21:54:46,316 views 56687 130344842544832 Error calculating dashboard stats: name 'Count' is not defined
+WARNING 2025-10-13 21:54:46,338 performance 56687 130344842544832 SLOW OPERATION: dashboard_load took 2.06s
+INFO 2025-10-13 21:54:46,339 basehttp 56687 130344842544832 "GET /dashboard/ HTTP/1.1" 200 290853
+INFO 2025-10-13 21:55:01,735 basehttp 56687 130344842544832 "GET /posts/create/ HTTP/1.1" 200 8997
+INFO 2025-10-13 21:55:13,110 basehttp 56687 130344842544832 "GET /upload-csv/ HTTP/1.1" 200 10385
+ERROR 2025-10-13 21:55:18,683 views 56687 130344842544832 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:55:18,702 basehttp 56687 130344842544832 "GET /dashboard/ HTTP/1.1" 200 290853
+INFO 2025-10-13 21:55:34,313 basehttp 56687 130344842544832 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+INFO 2025-10-13 21:55:53,861 basehttp 56687 130344842544832 "GET /export/pdf/? HTTP/1.1" 200 11208
+ERROR 2025-10-13 21:56:08,967 views 56687 130344842544832 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:56:08,995 basehttp 56687 130344842544832 "GET /dashboard/ HTTP/1.1" 200 291364
+INFO 2025-10-13 21:56:59,008 basehttp 56687 130344842544832 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+ERROR 2025-10-13 21:57:08,749 views 56687 130344842544832 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:57:08,776 basehttp 56687 130344842544832 "GET /dashboard/ HTTP/1.1" 200 290853
+INFO 2025-10-13 21:57:12,764 basehttp 56687 130344842544832 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+ERROR 2025-10-13 21:57:21,877 views 56687 130344842544832 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-13 21:57:21,900 basehttp 56687 130344842544832 "GET /dashboard/ HTTP/1.1" 200 290853
+INFO 2025-10-13 21:57:58,362 basehttp 56687 130344842544832 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+INFO 2025-10-13 21:58:08,319 basehttp 56687 130344842544832 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+INFO 2025-10-13 21:58:18,280 basehttp 56687 130344842544832 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+INFO 2025-10-13 21:58:33,716 basehttp 56687 130344842544832 "GET /dashboard/advanced/ HTTP/1.1" 200 16442
+INFO 2025-10-17 20:16:42,047 autoreload 9835 123181077837632 Watching for file changes with StatReloader
+WARNING 2025-10-17 20:16:54,233 base 9835 123180092606144 Session data corrupted
+INFO 2025-10-17 20:16:54,247 basehttp 9835 123180092606144 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 20:16:54,408 base 9835 123180092606144 Session data corrupted
+INFO 2025-10-17 20:16:54,412 basehttp 9835 123180092606144 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 20:17:12,606 base 9835 123180092606144 Session data corrupted
+INFO 2025-10-17 20:17:12,609 basehttp 9835 123180092606144 "GET /accounts/signup/ HTTP/1.1" 200 31773
+WARNING 2025-10-17 20:17:20,697 base 9835 123180092606144 Session data corrupted
+INFO 2025-10-17 20:17:20,698 basehttp 9835 123180092606144 "GET /accounts/login/ HTTP/1.1" 200 28270
+WARNING 2025-10-17 20:17:44,462 base 9835 123180092606144 Session data corrupted
+INFO 2025-10-17 20:17:44,500 basehttp 9835 123180092606144 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-10-17 20:17:45,111 category 9835 123180092606144 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+INFO 2025-10-17 20:17:45,122 category 9835 123180092606144 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+ERROR 2025-10-17 20:17:47,102 utils 9835 123180092606144 Error generating platform analysis chart: Cannot resolve keyword 'engagement' into field. Choices are: account, account_id, campaign, comments, content, created_at, ctr, engagement_rate, followers_at_post, id, impressions, likes, post_type, reach, saves, scheduled_time, shares, title
+ERROR 2025-10-17 20:17:47,107 views 9835 123180092606144 Error calculating dashboard stats: name 'Count' is not defined
+WARNING 2025-10-17 20:17:47,155 performance 9835 123180092606144 SLOW OPERATION: dashboard_load took 2.65s
+INFO 2025-10-17 20:17:47,156 basehttp 9835 123180092606144 "GET /dashboard/ HTTP/1.1" 200 235854
+INFO 2025-10-17 20:17:59,728 basehttp 9835 123180092606144 "GET /posts/create/ HTTP/1.1" 200 40342
+INFO 2025-10-17 20:18:17,549 basehttp 9835 123180092606144 "GET /upload-csv/ HTTP/1.1" 200 30228
+INFO 2025-10-17 20:18:24,242 basehttp 9835 123180092606144 "GET /dashboard/advanced/ HTTP/1.1" 200 58973
+ERROR 2025-10-17 20:18:36,601 views 9835 123180092606144 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 20:18:36,638 basehttp 9835 123180092606144 "GET /dashboard/ HTTP/1.1" 200 235854
+INFO 2025-10-17 20:18:58,896 cache_utils 9835 123180092606144 Cleared analytics cache for user: 1
+INFO 2025-10-17 20:18:58,898 basehttp 9835 123180092606144 "POST /dashboard/ HTTP/1.1" 302 0
+ERROR 2025-10-17 20:18:58,914 views 9835 123180092606144 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 20:18:58,957 basehttp 9835 123180092606144 "GET /dashboard/ HTTP/1.1" 200 243559
+INFO 2025-10-17 20:19:15,549 basehttp 9835 123180092606144 "GET /posts/create/ HTTP/1.1" 200 40342
+INFO 2025-10-17 20:19:25,554 basehttp 9835 123180092606144 "GET /upload-csv/ HTTP/1.1" 200 30228
+INFO 2025-10-17 20:19:45,737 basehttp 9835 123180092606144 "POST /upload-csv/ HTTP/1.1" 302 0
+ERROR 2025-10-17 20:19:45,751 views 9835 123180092606144 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 20:19:45,796 basehttp 9835 123180092606144 "GET /dashboard/ HTTP/1.1" 200 250717
+INFO 2025-10-17 20:19:49,086 basehttp 9835 123180092606144 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+INFO 2025-10-17 20:20:01,010 basehttp 9835 123180092606144 "GET /export/pdf/? HTTP/1.1" 200 25291
+ERROR 2025-10-17 20:20:16,710 views 9835 123180092606144 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 20:20:16,759 basehttp 9835 123180092606144 "GET /dashboard/ HTTP/1.1" 200 250742
+WARNING 2025-10-17 20:20:25,728 log 9835 123180092606144 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-10-17 20:20:25,728 basehttp 9835 123180092606144 "GET /accounts/logout/ HTTP/1.1" 405 0
+WARNING 2025-10-17 20:20:28,877 log 9835 123180092606144 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-10-17 20:20:28,878 basehttp 9835 123180092606144 "GET /accounts/logout/ HTTP/1.1" 405 0
+INFO 2025-10-17 20:21:06,744 basehttp 9835 123180092606144 "GET /posts/create/ HTTP/1.1" 200 40342
+ERROR 2025-10-17 20:27:27,706 views 9835 123180092606144 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 20:27:27,745 basehttp 9835 123180092606144 "GET /dashboard/ HTTP/1.1" 200 250170
+WARNING 2025-10-17 20:32:22,596 log 9835 123180092606144 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-10-17 20:32:22,597 basehttp 9835 123180092606144 "GET /accounts/logout/ HTTP/1.1" 405 0
+INFO 2025-10-17 20:36:55,014 autoreload 12025 134813958936384 Watching for file changes with StatReloader
+INFO 2025-10-17 20:37:04,032 basehttp 12025 134812974827200 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 20:37:05,827 log 12025 134812974827200 Not Found: /favicon.ico
+WARNING 2025-10-17 20:37:05,828 basehttp 12025 134812974827200 "GET /favicon.ico HTTP/1.1" 404 7843
+INFO 2025-10-17 20:37:36,474 basehttp 12025 134812974827200 "GET /accounts/signup/ HTTP/1.1" 200 31773
+INFO 2025-10-17 20:37:44,770 basehttp 12025 134812974827200 "GET /accounts/login/ HTTP/1.1" 200 28270
+INFO 2025-10-17 20:37:57,116 basehttp 12025 134812974827200 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-10-17 20:37:57,627 category 12025 134812974827200 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+INFO 2025-10-17 20:37:57,638 category 12025 134812974827200 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+ERROR 2025-10-17 20:38:00,159 utils 12025 134812974827200 Error generating platform analysis chart: Cannot resolve keyword 'engagement' into field. Choices are: account, account_id, campaign, comments, content, created_at, ctr, engagement_rate, followers_at_post, id, impressions, likes, post_type, reach, saves, scheduled_time, shares, title
+ERROR 2025-10-17 20:38:00,163 views 12025 134812974827200 Error calculating dashboard stats: name 'Count' is not defined
+WARNING 2025-10-17 20:38:00,236 performance 12025 134812974827200 SLOW OPERATION: dashboard_load took 3.11s
+INFO 2025-10-17 20:38:00,237 basehttp 12025 134812974827200 "GET /dashboard/ HTTP/1.1" 200 243930
+INFO 2025-10-17 20:38:07,992 basehttp 12025 134812974827200 "GET /posts/create/ HTTP/1.1" 200 40342
+INFO 2025-10-17 20:38:13,569 basehttp 12025 134812974827200 "GET /upload-csv/ HTTP/1.1" 200 30228
+INFO 2025-10-17 20:38:17,644 basehttp 12025 134812974827200 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+INFO 2025-10-17 20:38:23,554 basehttp 12025 134812974827200 "GET /export/pdf/? HTTP/1.1" 200 25291
+INFO 2025-10-17 20:38:42,541 autoreload 12888 138359144326976 Watching for file changes with StatReloader
+WARNING 2025-10-17 20:38:50,634 base 12888 138358159058624 Session data corrupted
+INFO 2025-10-17 20:38:50,637 basehttp 12888 138358159058624 "GET / HTTP/1.1" 200 27165
+INFO 2025-10-17 20:38:52,020 basehttp 12888 138358076470976 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 20:38:52,171 log 12888 138358159058624 Not Found: /favicon.ico
+WARNING 2025-10-17 20:39:08,745 base 12888 138358159058624 Session data corrupted
+INFO 2025-10-17 20:39:08,751 basehttp 12888 138358159058624 "GET /accounts/signup/ HTTP/1.1" 200 31773
+WARNING 2025-10-17 20:39:30,417 base 12888 138358159058624 Session data corrupted
+INFO 2025-10-17 20:39:30,423 basehttp 12888 138358159058624 "GET /accounts/login/ HTTP/1.1" 200 28270
+WARNING 2025-10-17 20:39:55,193 base 12888 138358159058624 Session data corrupted
+INFO 2025-10-17 20:39:55,195 basehttp 12888 138358159058624 "POST /accounts/login/ HTTP/1.1" 200 28849
+INFO 2025-10-17 20:40:15,801 autoreload 13783 135706190698304 Watching for file changes with StatReloader
+WARNING 2025-10-17 20:40:23,509 base 13783 135705205376704 Session data corrupted
+INFO 2025-10-17 20:40:23,511 basehttp 13783 135705205376704 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 20:40:24,996 log 13783 135705205376704 Not Found: /favicon.ico
+WARNING 2025-10-17 20:41:09,068 base 13783 135705205376704 Session data corrupted
+INFO 2025-10-17 20:41:09,075 basehttp 13783 135705205376704 "GET /accounts/signup/ HTTP/1.1" 200 31773
+WARNING 2025-10-17 20:41:36,439 base 13783 135705205376704 Session data corrupted
+INFO 2025-10-17 20:41:36,444 basehttp 13783 135705205376704 "GET /accounts/login/ HTTP/1.1" 200 28270
+WARNING 2025-10-17 20:41:42,631 base 13783 135705205376704 Session data corrupted
+INFO 2025-10-17 20:41:42,636 basehttp 13783 135705205376704 "GET /accounts/signup/ HTTP/1.1" 200 31773
+INFO 2025-10-17 20:42:18,703 autoreload 14569 131566313269056 Watching for file changes with StatReloader
+WARNING 2025-10-17 20:42:25,452 base 14569 131565328119488 Session data corrupted
+INFO 2025-10-17 20:42:25,454 basehttp 14569 131565328119488 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 20:42:26,319 log 14569 131565328119488 Not Found: /favicon.ico
+WARNING 2025-10-17 20:43:33,182 base 14569 131565328119488 Session data corrupted
+INFO 2025-10-17 20:43:33,187 basehttp 14569 131565328119488 "GET /accounts/login/ HTTP/1.1" 200 28270
+WARNING 2025-10-17 20:43:47,123 base 14569 131565328119488 Session data corrupted
+INFO 2025-10-17 20:43:47,160 basehttp 14569 131565328119488 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-10-17 20:43:47,704 category 14569 131565328119488 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+INFO 2025-10-17 20:43:47,712 category 14569 131565328119488 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+ERROR 2025-10-17 20:43:50,138 utils 14569 131565328119488 Error generating platform analysis chart: Cannot resolve keyword 'engagement' into field. Choices are: account, account_id, campaign, comments, content, created_at, ctr, engagement_rate, followers_at_post, id, impressions, likes, post_type, reach, saves, scheduled_time, shares, title
+ERROR 2025-10-17 20:43:50,141 views 14569 131565328119488 Error calculating dashboard stats: name 'Count' is not defined
+WARNING 2025-10-17 20:43:50,192 performance 14569 131565328119488 SLOW OPERATION: dashboard_load took 3.02s
+INFO 2025-10-17 20:43:50,192 basehttp 14569 131565328119488 "GET /dashboard/ HTTP/1.1" 200 244006
+INFO 2025-10-17 20:44:07,323 basehttp 14569 131565328119488 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+INFO 2025-10-17 20:45:59,938 basehttp 14569 131565328119488 "GET /export/pdf/? HTTP/1.1" 200 25291
+INFO 2025-10-17 20:46:14,371 basehttp 14569 131565328119488 "GET /export/zip/? HTTP/1.1" 302 0
+INFO 2025-10-17 20:46:14,478 basehttp 14569 131565328119488 "GET /dashboard/advanced/ HTTP/1.1" 200 74292
+INFO 2025-10-17 20:46:18,078 basehttp 14569 131565328119488 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+ERROR 2025-10-17 20:46:21,475 views 14569 131565328119488 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 20:46:21,582 basehttp 14569 131565328119488 "GET /dashboard/ HTTP/1.1" 200 244006
+INFO 2025-10-17 20:46:24,838 basehttp 14569 131565328119488 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+INFO 2025-10-17 20:47:25,592 basehttp 14569 131565162067648 "GET /dashboard/advanced/ HTTP/1.1" 302 0
+INFO 2025-10-17 21:00:06,768 autoreload 16348 139265002366784 Watching for file changes with StatReloader
+INFO 2025-10-17 21:01:00,647 autoreload 16486 128131779241792 Watching for file changes with StatReloader
+INFO 2025-10-17 21:01:22,224 autoreload 16486 128131779241792 /home/muhammad-ihtesham/social_analytics/analytics/views.py changed, reloading.
+INFO 2025-10-17 21:01:23,701 autoreload 16527 124722233657152 Watching for file changes with StatReloader
+INFO 2025-10-17 21:01:57,551 autoreload 16527 124722233657152 /home/muhammad-ihtesham/social_analytics/analytics/views.py changed, reloading.
+INFO 2025-10-17 21:01:58,893 autoreload 16584 139294807488320 Watching for file changes with StatReloader
+INFO 2025-10-17 21:02:11,083 basehttp 16584 139293814953664 "GET / HTTP/1.1" 200 27165
+INFO 2025-10-17 21:02:11,104 basehttp 16584 139293823346368 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 21:02:14,440 log 16584 139293814953664 Not Found: /favicon.ico
+WARNING 2025-10-17 21:02:14,441 basehttp 16584 139293814953664 "GET /favicon.ico HTTP/1.1" 404 7843
+INFO 2025-10-17 21:02:36,084 basehttp 16584 139293823346368 "GET /accounts/login/ HTTP/1.1" 200 28270
+INFO 2025-10-17 21:02:50,781 basehttp 16584 139293823346368 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-10-17 21:02:51,502 category 16584 139293823346368 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+INFO 2025-10-17 21:02:51,518 category 16584 139293823346368 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+ERROR 2025-10-17 21:02:56,439 utils 16584 139293823346368 Error generating platform analysis chart: Cannot resolve keyword 'engagement' into field. Choices are: account, account_id, campaign, comments, content, created_at, ctr, engagement_rate, followers_at_post, id, impressions, likes, post_type, reach, saves, scheduled_time, shares, title
+ERROR 2025-10-17 21:02:56,455 views 16584 139293823346368 Error calculating dashboard stats: name 'Count' is not defined
+WARNING 2025-10-17 21:02:56,559 performance 16584 139293823346368 SLOW OPERATION: dashboard_load took 5.75s
+INFO 2025-10-17 21:02:56,561 basehttp 16584 139293823346368 "GET /dashboard/ HTTP/1.1" 200 243998
+INFO 2025-10-17 21:03:04,212 basehttp 16584 139293823346368 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+INFO 2025-10-17 21:03:10,961 basehttp 16584 139293823346368 "GET /export/pdf/? HTTP/1.1" 200 25291
+INFO 2025-10-17 21:03:25,245 basehttp 16584 139293823346368 "GET /accounts/login/ HTTP/1.1" 200 30523
+INFO 2025-10-17 21:03:26,680 basehttp 16584 139293823346368 "GET / HTTP/1.1" 200 28852
+INFO 2025-10-17 21:03:58,515 basehttp 16584 139293823346368 "GET /accounts/login/ HTTP/1.1" 200 29951
+INFO 2025-10-17 21:04:07,235 basehttp 16584 139293823346368 "POST /accounts/login/ HTTP/1.1" 302 0
+ERROR 2025-10-17 21:04:07,252 views 16584 139293823346368 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 21:04:07,311 basehttp 16584 139293823346368 "GET /dashboard/ HTTP/1.1" 200 243998
+INFO 2025-10-17 21:04:28,603 basehttp 16584 139293823346368 "GET /posts/create/ HTTP/1.1" 200 40342
+INFO 2025-10-17 21:04:47,712 basehttp 16584 139293823346368 "GET /upload-csv/ HTTP/1.1" 200 30228
+INFO 2025-10-17 21:05:10,976 basehttp 16584 139293823346368 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+INFO 2025-10-17 21:05:36,173 basehttp 16584 139293823346368 "GET /export/pdf/? HTTP/1.1" 200 25291
+INFO 2025-10-17 21:07:11,082 basehttp 16584 139293814953664 "GET /export/pdf/? HTTP/1.1" 302 0
+ERROR 2025-10-17 21:13:44,457 views 16584 139293814953664 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 21:13:44,607 basehttp 16584 139293814953664 "GET /dashboard/ HTTP/1.1" 200 244570
+ERROR 2025-10-17 21:13:47,702 views 16584 139293814953664 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 21:13:47,830 basehttp 16584 139293814953664 "GET /dashboard/ HTTP/1.1" 200 243998
+INFO 2025-10-17 21:13:48,623 basehttp 16584 139293814953664 "GET /accounts/login/ HTTP/1.1" 200 29951
+INFO 2025-10-17 21:13:49,681 basehttp 16584 139293814953664 "GET / HTTP/1.1" 200 28852
+INFO 2025-10-17 21:14:09,129 autoreload 18433 131360951539520 Watching for file changes with StatReloader
+WARNING 2025-10-17 21:14:28,562 base 18433 131359966283456 Session data corrupted
+INFO 2025-10-17 21:14:28,565 basehttp 18433 131359966283456 "GET / HTTP/1.1" 200 27165
+WARNING 2025-10-17 21:14:29,641 log 18433 131359966283456 Not Found: /favicon.ico
+WARNING 2025-10-17 21:15:06,319 base 18433 131359966283456 Session data corrupted
+INFO 2025-10-17 21:15:06,326 basehttp 18433 131359966283456 "GET /accounts/login/ HTTP/1.1" 200 28270
+WARNING 2025-10-17 21:15:08,807 base 18433 131359966283456 Session data corrupted
+INFO 2025-10-17 21:15:08,814 basehttp 18433 131359966283456 "GET /accounts/signup/ HTTP/1.1" 200 31773
+WARNING 2025-10-17 21:15:17,592 base 18433 131359966283456 Session data corrupted
+INFO 2025-10-17 21:15:17,598 basehttp 18433 131359966283456 "GET /accounts/login/ HTTP/1.1" 200 28270
+WARNING 2025-10-17 21:15:28,208 base 18433 131359966283456 Session data corrupted
+INFO 2025-10-17 21:15:28,263 basehttp 18433 131359966283456 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-10-17 21:15:28,826 category 18433 131359966283456 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+INFO 2025-10-17 21:15:28,837 category 18433 131359966283456 Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+ERROR 2025-10-17 21:15:32,980 utils 18433 131359966283456 Error generating platform analysis chart: Cannot resolve keyword 'engagement' into field. Choices are: account, account_id, campaign, comments, content, created_at, ctr, engagement_rate, followers_at_post, id, impressions, likes, post_type, reach, saves, scheduled_time, shares, title
+ERROR 2025-10-17 21:15:32,989 views 18433 131359966283456 Error calculating dashboard stats: name 'Count' is not defined
+WARNING 2025-10-17 21:15:33,071 performance 18433 131359966283456 SLOW OPERATION: dashboard_load took 4.79s
+INFO 2025-10-17 21:15:33,073 basehttp 18433 131359966283456 "GET /dashboard/ HTTP/1.1" 200 244066
+INFO 2025-10-17 21:15:46,382 basehttp 18433 131359966283456 "GET /posts/create/ HTTP/1.1" 200 40342
+INFO 2025-10-17 21:16:00,164 basehttp 18433 131359966283456 "GET /upload-csv/ HTTP/1.1" 200 30228
+INFO 2025-10-17 21:16:06,746 basehttp 18433 131359966283456 "GET /dashboard/advanced/ HTTP/1.1" 200 73241
+INFO 2025-10-17 21:16:27,302 basehttp 18433 131359966283456 "GET /export/pdf/? HTTP/1.1" 200 25291
+ERROR 2025-10-17 21:16:41,266 views 18433 131359966283456 Error calculating dashboard stats: name 'Count' is not defined
+INFO 2025-10-17 21:16:41,395 basehttp 18433 131359966283456 "GET /dashboard/ HTTP/1.1" 200 244638
